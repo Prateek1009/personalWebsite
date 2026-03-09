@@ -4,9 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prateek Agarwal, Ph.D. — Transportation &amp; Optimization Researcher</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Prateek Agarwal is a Ph.D. researcher at the Indian Institute of Science, Bengaluru, specialising in network optimisation, public transit systems, and operations research.">
+    <meta name="author" content="Prateek Agarwal">
+    <link rel="canonical" href="https://prateek-agarwal.com/">
+
+    <!-- Open Graph / Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://prateek-agarwal.com/">
+    <meta property="og:title" content="Prateek Agarwal, Ph.D. — Transportation &amp; Optimization Researcher">
+    <meta property="og:description" content="Researcher in network optimisation, public transit systems, and operations research at the Indian Institute of Science, Bengaluru.">
+    <meta property="og:image" content="Prateek.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prateek Agarwal, Ph.D. — Transportation &amp; Optimization Researcher">
+    <meta name="twitter:description" content="Researcher in network optimisation, public transit systems, and operations research at IISc Bengaluru.">
+    <meta name="twitter:image" content="Prateek.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap&font-display=swap" rel="stylesheet">
     <style>
         :root {
             --ink: #1a1a1a;
@@ -97,6 +116,10 @@
             transition: all 0.3s;
         }
 
+        nav.open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        nav.open .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        nav.open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
         /* ── Hero ── */
         .hero {
             padding: 10rem 2rem 5rem;
@@ -127,6 +150,7 @@
             max-width: 460px;
             margin-bottom: 2rem;
             line-height: 1.75;
+            text-align: justify;
         }
 
         .hero-contact {
@@ -694,6 +718,170 @@
             transform: translateY(0);
         }
 
+        /* ── Gallery ── */
+        .gallery-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        .gallery-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            position: relative;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-slide:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 2rem 1.4rem;
+            background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 100%);
+            color: #fff;
+        }
+
+        .gallery-caption h4 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.82rem;
+            opacity: 0.8;
+        }
+
+        .gallery-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.4rem;
+        }
+
+        .gallery-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            transition: all 0.25s;
+            flex-shrink: 0;
+        }
+
+        .gallery-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 2px 12px rgba(184, 67, 47, 0.15);
+        }
+
+        .gallery-dots {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .gallery-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--border);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.25s;
+        }
+
+        .gallery-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .gallery-autoplay-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            animation: autoplay-progress 4s linear infinite;
+            border-radius: 0 2px 2px 0;
+        }
+
+        @keyframes autoplay-progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8e4dd 0%, #d9d4ca 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--muted);
+        }
+
+        .gallery-placeholder svg {
+            opacity: 0.4;
+        }
+
+        .gallery-placeholder span {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            font-family: var(--mono);
+            letter-spacing: 0.04em;
+        }
+
+        .gallery-upload-hint {
+            margin-top: 1rem;
+            padding: 1rem 1.4rem;
+            background: rgba(184, 67, 47, 0.06);
+            border: 1px dashed rgba(184, 67, 47, 0.3);
+            border-radius: 10px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .gallery-upload-hint code {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            background: rgba(184, 67, 47, 0.08);
+            color: var(--accent);
+            padding: 0.1em 0.4em;
+            border-radius: 4px;
+        }
+
         /* ── Responsive ── */
         @media (max-width: 900px) {
             .hero {
@@ -746,6 +934,21 @@
         /* Hidden conferences by default */
         .conf-hidden { display: none; }
         .conf-grid.expanded .conf-hidden { display: block; }
+
+        /* ── Reduced Motion ── */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+            .fade-in {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -754,15 +957,16 @@
 <nav id="navbar">
     <div class="nav-inner">
         <a href="#" class="nav-name">Prateek Agarwal</a>
-        <div class="nav-links">
+        <div class="nav-links" id="navLinks">
             <a href="#about">About</a>
             <a href="#education">Education</a>
             <a href="#publications">Publications</a>
             <a href="#projects">Projects</a>
             <a href="#teaching">Teaching</a>
+            <a href="#gallery">Gallery</a>
             <a href="#contact">Contact</a>
         </div>
-        <button class="hamburger" onclick="document.getElementById('navbar').classList.toggle('open')" aria-label="Menu">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -776,7 +980,7 @@
             Researcher in network optimization, public transit systems, and operations research at the Indian Institute of Science, Bengaluru. Building scalable solutions for mobility, logistics, and transportation engineering.
         </p>
         <div class="hero-contact">
-            <a href="mailto:prateekagarwal1009@gmail.com">
+            <a href="/cdn-cgi/l/email-protection#3a4a485b4e5f5f515b5d5b484d5b560b0a0a037a5d575b535614595557">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
                 Email
             </a>
@@ -788,12 +992,16 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
                 GitHub
             </a>
+            <a href="https://scholar.google.com/citations?user=ZweX5ZkAAAAJ&hl=en" target="_blank">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                Google Scholar
+            </a>
         </div>
     </div>
     <div class="hero-visual fade-in">
         <div class="orbit-ring"><div class="orbit-dot"></div></div>
         <div class="hero-graphic">
-            <span class="initials">PA</span>
+            <img src="Prateek.png" alt="Prateek Agarwal" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
         </div>
     </div>
 </header>
@@ -1108,6 +1316,94 @@
     </div>
 </section>
 
+<!-- Gallery -->
+<div class="divider"><hr></div>
+<section id="gallery">
+    <div class="section-label fade-in">Moments &amp; Memories</div>
+    <h2 class="section-title fade-in">Gallery</h2>
+
+    <div class="gallery-carousel fade-in" id="galleryCarousel">
+        <div class="gallery-track" id="galleryTrack">
+
+            <!-- Slide 1 -->
+            <div class="gallery-slide">
+                <div class="gallery-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>photo-1.jpg</span>
+                </div>
+                <div class="gallery-caption">
+                    <h4>Your Photo Title Here</h4>
+                    <p>Location or description · 2024</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="gallery-slide">
+                <div class="gallery-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>photo-2.jpg</span>
+                </div>
+                <div class="gallery-caption">
+                    <h4>Your Photo Title Here</h4>
+                    <p>Location or description · 2024</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="gallery-slide">
+                <div class="gallery-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>photo-3.jpg</span>
+                </div>
+                <div class="gallery-caption">
+                    <h4>Your Photo Title Here</h4>
+                    <p>Location or description · 2024</p>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="gallery-slide">
+                <div class="gallery-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>photo-4.jpg</span>
+                </div>
+                <div class="gallery-caption">
+                    <h4>Your Photo Title Here</h4>
+                    <p>Location or description · 2024</p>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="gallery-slide">
+                <div class="gallery-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>photo-5.jpg</span>
+                </div>
+                <div class="gallery-caption">
+                    <h4>Your Photo Title Here</h4>
+                    <p>Location or description · 2024</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="gallery-autoplay-bar" id="galleryBar"></div>
+    </div>
+
+    <div class="gallery-controls">
+        <button class="gallery-btn" id="galleryPrev" aria-label="Previous">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="gallery-dots" id="galleryDots"></div>
+        <button class="gallery-btn" id="galleryNext" aria-label="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+    </div>
+
+    <div class="gallery-upload-hint fade-in">
+        To add your photos, replace the placeholder slides with <code>&lt;img src="your-photo.jpg"&gt;</code> inside each <code>.gallery-slide</code> div, and update the caption text below each image.
+    </div>
+</section>
+
 <!-- Contact -->
 <div class="divider"><hr></div>
 <section id="contact" style="text-align: center; padding-bottom: 2rem;">
@@ -1117,31 +1413,49 @@
         I'm always open to discussing research collaborations, consulting projects, or academic opportunities.
     </p>
     <div class="hero-contact fade-in" style="justify-content: center;">
-        <a href="mailto:prateekagarwal1009@gmail.com">
+        <a href="mailto:prateeka@iisc.ac.in">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
-            prateekagarwal1009@gmail.com
+            prateeka[at]iisc[dot]ac[dot]in
         </a>
-        <a href="tel:+918279591769">
+<!--         <a href="tel:+918279591769">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             +91-8279591769
         </a>
-    </div>
+ -->    </div>
 </section>
 
 <!-- Footer -->
 <footer>
     <div class="footer-left">Prateek Agarwal © 2026</div>
     <div class="footer-links">
-        <a href="mailto:prateekagarwal1009@gmail.com">Email</a>
-        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="/cdn-cgi/l/email-protection#5e2e2c3f2a3b3b353f393f2c293f326f6e6e671e39333f3732703d3133">Email</a>
+        <a href="https://www.linkedin.com/in/prateek-agarwal-395b90206/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Prateek1009" target="_blank">GitHub</a>
     </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     // Scroll-based nav shadow
     window.addEventListener('scroll', () => {
         document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navbar = document.getElementById('navbar');
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = navbar.classList.toggle('open');
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+        hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    // Close mobile menu when a nav link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navbar.classList.remove('open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+            hamburgerBtn.setAttribute('aria-label', 'Open menu');
+        });
     });
 
     // Fade-in on scroll
@@ -1164,17 +1478,70 @@
             btn.textContent = 'Show fewer ↑';
             // Re-observe newly visible items
             grid.querySelectorAll('.conf-hidden.fade-in:not(.visible)').forEach(el => observer.observe(el));
+       
         } else {
             btn.textContent = 'Show all 17 presentations ↓';
         }
     }
 
-    // Close mobile nav on link click
-    document.querySelectorAll('.nav-links a').forEach(a => {
-        a.addEventListener('click', () => {
-            document.getElementById('navbar').classList.remove('open');
+    // ── Gallery ──
+    (function() {
+        const track = document.getElementById('galleryTrack');
+        const dots  = document.getElementById('galleryDots');
+        const bar   = document.getElementById('galleryBar');
+        const slides = track ? track.querySelectorAll('.gallery-slide') : [];
+        if (!slides.length) return;
+
+        let current = 0;
+        let timer;
+        const INTERVAL = 4000;
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const d = document.createElement('button');
+            d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+            d.setAttribute('aria-label', 'Slide ' + (i+1));
+            d.addEventListener('click', () => goTo(i));
+            dots.appendChild(d);
         });
-    });
+
+        function goTo(n) {
+            current = (n + slides.length) % slides.length;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dots.querySelectorAll('.gallery-dot').forEach((d, i) =>
+                d.classList.toggle('active', i === current));
+            resetAutoplay();
+        }
+
+        function resetAutoplay() {
+            clearInterval(timer);
+            // Restart CSS progress bar
+            if (bar) {
+                bar.style.animation = 'none';
+                bar.offsetHeight; // reflow
+                bar.style.animation = '';
+            }
+            timer = setInterval(() => goTo(current + 1), INTERVAL);
+        }
+
+        document.getElementById('galleryPrev').addEventListener('click', () => goTo(current - 1));
+        document.getElementById('galleryNext').addEventListener('click', () => goTo(current + 1));
+
+        // Pause on hover
+        const carousel = document.getElementById('galleryCarousel');
+        carousel.addEventListener('mouseenter', () => clearInterval(timer));
+        carousel.addEventListener('mouseleave', () => resetAutoplay());
+
+        // Swipe support
+        let startX = 0;
+        carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+        carousel.addEventListener('touchend', e => {
+            const diff = startX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+        });
+
+        resetAutoplay();
+    })();
 </script>
 </body>
 </html>
